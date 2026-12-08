@@ -15,6 +15,8 @@ namespace scrcpyInWinform
 
         private void InitializeComponent()
         {
+            AntdUI.MenuItem menuItem17 = new AntdUI.MenuItem();
+            AntdUI.MenuItem menuItem18 = new AntdUI.MenuItem();
             AntdUI.MenuItem menuItem19 = new AntdUI.MenuItem();
             AntdUI.MenuItem menuItem20 = new AntdUI.MenuItem();
             AntdUI.MenuItem menuItem21 = new AntdUI.MenuItem();
@@ -26,14 +28,12 @@ namespace scrcpyInWinform
             AntdUI.MenuItem menuItem27 = new AntdUI.MenuItem();
             AntdUI.MenuItem menuItem28 = new AntdUI.MenuItem();
             AntdUI.MenuItem menuItem29 = new AntdUI.MenuItem();
-            AntdUI.MenuItem menuItem30 = new AntdUI.MenuItem();
-            AntdUI.MenuItem menuItem31 = new AntdUI.MenuItem();
-            AntdUI.MenuItem menuItem32 = new AntdUI.MenuItem();
-            AntdUI.MenuItem menuItem33 = new AntdUI.MenuItem();
-            AntdUI.MenuItem menuItem34 = new AntdUI.MenuItem();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
             this.panel1 = new System.Windows.Forms.Panel();
             this.windowBar = new AntdUI.PageHeader();
+            this.btn_mode = new AntdUI.Button();
             this.menu3 = new AntdUI.Menu();
+            this.windowBar.SuspendLayout();
             this.SuspendLayout();
             // 
             // panel1
@@ -49,6 +49,7 @@ namespace scrcpyInWinform
             // windowBar
             // 
             this.windowBar.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.windowBar.Controls.Add(this.btn_mode);
             this.windowBar.DividerMargin = 3;
             this.windowBar.Dock = System.Windows.Forms.DockStyle.Top;
             this.windowBar.Location = new System.Drawing.Point(0, 0);
@@ -60,58 +61,65 @@ namespace scrcpyInWinform
             this.windowBar.TabIndex = 1;
             this.windowBar.Text = " ";
             // 
+            // btn_mode
+            // 
+            this.btn_mode.Dock = System.Windows.Forms.DockStyle.Right;
+            this.btn_mode.Ghost = true;
+            this.btn_mode.IconSvg = "PushpinFilled";
+            this.btn_mode.Location = new System.Drawing.Point(320, 0);
+            this.btn_mode.Name = "btn_mode";
+            this.btn_mode.Radius = 0;
+            this.btn_mode.Size = new System.Drawing.Size(46, 46);
+            this.btn_mode.TabIndex = 7;
+            this.btn_mode.ToggleIconSvg = "MoonOutlined";
+            this.btn_mode.WaveSize = 0;
+            this.btn_mode.Click += new System.EventHandler(this.btn_mode_Click);
+            // 
             // menu3
             // 
             this.menu3.Collapsed = true;
             this.menu3.Dock = System.Windows.Forms.DockStyle.Right;
-            menuItem19.IconSvg = "HomeOutlined";
-            menuItem19.Tag = "home";
-            menuItem19.Text = "主页";
-            menuItem20.IconSvg = "ArrowLeftOutlined";
-            menuItem20.Tag = "back";
-            menuItem20.Text = "返回";
-            menuItem21.IconSvg = "AppstoreOutlined";
-            menuItem21.Tag = "recent";
-            menuItem21.Text = "任务栏";
-            menuItem22.IconSvg = "MenuOutlined";
-            menuItem22.Tag = "menu";
-            menuItem22.Text = "菜单键";
-            menuItem23.IconSvg = "AudioOutlined";
-            menuItem23.Tag = "volume_up";
-            menuItem23.Text = "音量+";
-            menuItem24.IconSvg = "AudioMutedOutlined";
-            menuItem24.Tag = "volume_down";
-            menuItem24.Text = "音量-";
-            menuItem25.IconSvg = "PoweroffOutlined";
-            menuItem25.Tag = "power";
-            menuItem25.Text = "电源键";
-            menuItem26.IconSvg = "EyeInvisibleOutlined";
-            menuItem26.Tag = "screen_off";
-            menuItem26.Text = "关闭屏幕";
-            menuItem27.IconSvg = "EyeOutlined";
-            menuItem27.Tag = "screen_on";
-            menuItem27.Text = "打开屏幕";
-            menuItem28.IconSvg = "NotificationOutlined";
-            menuItem28.Tag = "expand_notif";
-            menuItem28.Text = "展开通知";
-            menuItem29.IconSvg = "ClockCircleOutlined";
-            menuItem29.Tag = "collapse_notif";
-            menuItem29.Text = "收起通知";
-            menuItem30.IconSvg = "CopyOutlined";
-            menuItem30.Tag = "copy";
-            menuItem30.Text = "复制";
-            menuItem31.IconSvg = "ScissorOutlined";
-            menuItem31.Tag = "cut";
-            menuItem31.Text = "剪切";
-            menuItem32.IconSvg = "SnippetsOutlined";
-            menuItem32.Tag = "paste";
-            menuItem32.Text = "粘贴";
-            menuItem33.IconSvg = "FontSizeOutlined";
-            menuItem33.Tag = "paste_text";
-            menuItem33.Text = "粘贴输入";
-            menuItem34.IconSvg = "PictureOutlined";
-            menuItem34.Tag = "clipboard_img_to_phone";
-            menuItem34.Text = "图片→手机";
+            menuItem17.IconSvg = "HomeOutlined";
+            menuItem17.Tag = "home";
+            menuItem17.Text = "主页";
+            menuItem18.IconSvg = "ArrowLeftOutlined";
+            menuItem18.Tag = "back";
+            menuItem18.Text = "返回";
+            menuItem19.IconSvg = "AppstoreOutlined";
+            menuItem19.Tag = "recent";
+            menuItem19.Text = "任务栏";
+            menuItem20.IconSvg = "MenuOutlined";
+            menuItem20.Tag = "menu";
+            menuItem20.Text = "菜单键";
+            menuItem21.IconSvg = "AudioOutlined";
+            menuItem21.Tag = "volume_up";
+            menuItem21.Text = "音量+";
+            menuItem22.IconSvg = "AudioMutedOutlined";
+            menuItem22.Tag = "volume_down";
+            menuItem22.Text = "音量-";
+            menuItem23.IconSvg = "PoweroffOutlined";
+            menuItem23.Tag = "power";
+            menuItem23.Text = "电源键";
+            menuItem24.IconSvg = "EyeInvisibleOutlined";
+            menuItem24.Tag = "screen_off";
+            menuItem24.Text = "关闭屏幕";
+            menuItem25.IconSvg = "NotificationOutlined";
+            menuItem25.Tag = "expand_notif";
+            menuItem25.Text = "展开通知";
+            menuItem26.IconSvg = "CopyOutlined";
+            menuItem26.Tag = "copy";
+            menuItem26.Text = "复制";
+            menuItem27.IconSvg = "ScissorOutlined";
+            menuItem27.Tag = "cut";
+            menuItem27.Text = "剪切";
+            menuItem28.IconSvg = "SnippetsOutlined";
+            menuItem28.Tag = "paste";
+            menuItem28.Text = "粘贴";
+            menuItem29.IconSvg = "PictureOutlined";
+            menuItem29.Tag = "clipboard_img_to_phone";
+            menuItem29.Text = "图片→手机";
+            this.menu3.Items.Add(menuItem17);
+            this.menu3.Items.Add(menuItem18);
             this.menu3.Items.Add(menuItem19);
             this.menu3.Items.Add(menuItem20);
             this.menu3.Items.Add(menuItem21);
@@ -123,11 +131,6 @@ namespace scrcpyInWinform
             this.menu3.Items.Add(menuItem27);
             this.menu3.Items.Add(menuItem28);
             this.menu3.Items.Add(menuItem29);
-            this.menu3.Items.Add(menuItem30);
-            this.menu3.Items.Add(menuItem31);
-            this.menu3.Items.Add(menuItem32);
-            this.menu3.Items.Add(menuItem33);
-            this.menu3.Items.Add(menuItem34);
             this.menu3.Location = new System.Drawing.Point(486, 46);
             this.menu3.Mode = AntdUI.TMenuMode.Vertical;
             this.menu3.Name = "menu3";
@@ -145,12 +148,14 @@ namespace scrcpyInWinform
             this.Controls.Add(this.menu3);
             this.Controls.Add(this.windowBar);
             this.Font = new System.Drawing.Font("Microsoft YaHei UI", 10F);
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Margin = new System.Windows.Forms.Padding(5, 6, 5, 6);
             this.Name = "MainForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.Manual;
             this.Text = "scrcpy embedded";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.Form1_FormClosing);
             this.Load += new System.EventHandler(this.MainForm_Load);
+            this.windowBar.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -158,5 +163,6 @@ namespace scrcpyInWinform
         private System.Windows.Forms.Panel panel1;
         private AntdUI.PageHeader windowBar;
         private AntdUI.Menu menu3;
+        private AntdUI.Button btn_mode;
     }
 }

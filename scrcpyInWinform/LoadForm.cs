@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
-using System.Net;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
@@ -102,7 +101,7 @@ namespace scrcpyInWinform
             // 构造命令行
             var sb = new StringBuilder();
             sb.Append("/c \"\"").Append(_scrcpyExe).Append("\"");
-            sb.Append($" --no-audio --turn-screen-off " +
+            sb.Append($" --no-audio --stay-awake --turn-screen-off " +
                 $"--push-target=/sdcard/0_scrcpyTempPictures/{DateTime.Now:yyyyMMdd}/");
             if (tcpipTarget != null)
                 sb.Append(" --tcpip=").Append(tcpipTarget);

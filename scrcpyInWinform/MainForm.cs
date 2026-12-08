@@ -46,21 +46,18 @@ namespace scrcpyInWinform
         {
             switch (code)
             {
-                case "home": PostScrcpyKey(VK_MENU, (byte)'H'); break;
-                case "back": PostScrcpyKey(VK_MENU, (byte)'B'); break;
-                case "recent": PostScrcpyKey(VK_MENU, (byte)'S'); break;
-                case "menu": PostScrcpyKey(VK_MENU, (byte)'M'); break;
-                case "volume_up": PostScrcpyKey(VK_MENU, VK_UP); break;
-                case "volume_down": PostScrcpyKey(VK_MENU, VK_DOWN); break;
-                case "power": PostScrcpyKey(VK_MENU, (byte)'P'); break;
+                case "home": AdbKeyevent("3"); break;            // KEYCODE_HOME
+                case "back": AdbKeyevent("4"); break;           // KEYCODE_BACK
+                case "recent": AdbKeyevent("187"); break;       // KEYCODE_APP_SWITCH
+                case "menu": AdbKeyevent("82"); break;          // KEYCODE_MENU
+                case "volume_up": AdbKeyevent("24"); break;     // KEYCODE_VOLUME_UP
+                case "volume_down": AdbKeyevent("25"); break;   // KEYCODE_VOLUME_DOWN
+                case "power": AdbKeyevent("26"); break;         // KEYCODE_POWER
                 case "screen_off": PostScrcpyKey(VK_MENU, (byte)'O'); break;
-                case "screen_on": PostScrcpyKeyModShift(VK_MENU, (byte)'O'); break;
                 case "expand_notif": PostScrcpyKey(VK_MENU, (byte)'N'); break;
-                case "collapse_notif": PostScrcpyKeyModShift(VK_MENU, (byte)'N'); break;
                 case "copy": PostScrcpyKey(VK_MENU, (byte)'C'); break;
                 case "cut": PostScrcpyKey(VK_MENU, (byte)'X'); break;
                 case "paste": PostScrcpyKey(VK_MENU, (byte)'V'); break;
-                case "paste_text": PostScrcpyKeyModShift(VK_MENU, (byte)'V'); break;
                 case "clipboard_img_to_phone": ClipboardImageToPhone(); break;
             }
         }
@@ -177,9 +174,6 @@ namespace scrcpyInWinform
         // ===== PostMessage 常量与 helper =====
 
         private const byte VK_MENU = 0x12;   // Alt
-        private const byte VK_SHIFT = 0x10;  // Shift
-        private const byte VK_UP = 0x26;
-        private const byte VK_DOWN = 0x28;
         private const int WM_KEYDOWN = 0x0100;
         private const int WM_KEYUP = 0x0101;
 
@@ -210,18 +204,39 @@ namespace scrcpyInWinform
             Win32.PostMessage(_hScrcpy, WM_KEYUP, mod, KeyLParam(mod, false, false));
         }
 
-        /// <summary>发 Shift + MOD(Alt) + 单键</summary>
-        private void PostScrcpyKeyModShift(byte mod, byte key)
+        /// <summary>
+        /// 直接 adb shell input keyevent 绕过 scrcpy 键盘处理。
+        /// 适用于 PostMessage 投递给 scrcpy 窗口不生效的功能键（方向键/电源/屏幕）。
+        /// 在后台线程执行，不阻塞 UI。
+        /// keycode 参考：https://developer.android.com/reference/android/view/KeyEvent
+        /// 常见：24=VOLUME_UP, 25=VOLUME_DOWN, 26=POWER, 223=SLEEP, 224=WAKEUP
+        /// </summary>
+        private void AdbKeyevent(string keycode)
         {
-            Win32.PostMessage(_hScrcpy, WM_KEYDOWN, VK_SHIFT, KeyLParam(VK_SHIFT, true, false));
-            Win32.PostMessage(_hScrcpy, WM_KEYDOWN, mod, KeyLParam(mod, true, false));
-            Thread.Sleep(5);
-            Win32.PostMessage(_hScrcpy, WM_KEYDOWN, key, KeyLParam(key, true, altHeld: true));
-            Thread.Sleep(5);
-            Win32.PostMessage(_hScrcpy, WM_KEYUP, key, KeyLParam(key, false, altHeld: true));
-            Thread.Sleep(5);
-            Win32.PostMessage(_hScrcpy, WM_KEYUP, mod, KeyLParam(mod, false, false));
-            Win32.PostMessage(_hScrcpy, WM_KEYUP, VK_SHIFT, KeyLParam(VK_SHIFT, false, false));
+            string adbExe = Path.Combine(_scrcpyDir, "adb.exe");
+            if (!File.Exists(adbExe)) return;
+
+            var thread = new Thread(() =>
+            {
+                try
+                {
+                    var psi = new ProcessStartInfo
+                    {
+                        FileName = adbExe,
+                        Arguments = $"shell input keyevent {keycode}",
+                        UseShellExecute = false,
+                        CreateNoWindow = true,
+                        WorkingDirectory = _scrcpyDir
+                    };
+                    using (var p = Process.Start(psi))
+                    {
+                        p.WaitForExit(3000); // 最多等 3s，避免 adb 卡死前
+                    }
+                }
+                catch { /* adb 失败静默忽略（可能是 adb 还没启动完全） */ }
+            });
+            thread.IsBackground = true;
+            thread.Start();
         }
 
         // ===== 剪贴板图片 → 手机 =====
@@ -336,6 +351,11 @@ namespace scrcpyInWinform
             thread.IsBackground = true;
             thread.Start();
         }
+
+        private void btn_mode_Click(object sender, EventArgs e)
+        {
+            menu3.Width = menu3.Width == 0 ? 60 : 0;
+        }
     }
 
     /// <summary>user32.dll / user32 封装</summary>
@@ -366,14 +386,8 @@ namespace scrcpyInWinform
         [DllImport("user32.dll")] public static extern bool MoveWindow(IntPtr hWnd, int x, int y, int w, int h, bool repaint);
 
         // ===== 窗口尺寸读取 & 存活检测 =====
-
-        [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr hWnd, out RECT lpRect);
-        [DllImport("user32.dll")] public static extern bool GetClientRect(IntPtr hWnd, out RECT lpRect);
         /// <summary>判断 HWND 是否是现存的有效窗口（进程已退/窗口被销毁 → false）</summary>
         [DllImport("user32.dll")] public static extern bool IsWindow(IntPtr hWnd);
-
-        [StructLayout(LayoutKind.Sequential)]
-        public struct RECT { public int Left, Top, Right, Bottom; }
 
         // ===== 窗口样式 =====
 
