@@ -59,7 +59,7 @@
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 60F));
-            this.tableLayoutPanel1.Size = new System.Drawing.Size(438, 276);
+            this.tableLayoutPanel1.Size = new System.Drawing.Size(658, 213);
             this.tableLayoutPanel1.TabIndex = 3;
             this.tableLayoutPanel1.MouseDown += new System.Windows.Forms.MouseEventHandler(this.tableLayoutPanel1_MouseDown);
             // 
@@ -75,7 +75,7 @@
             this.input_args.Name = "input_args";
             this.input_args.PlaceholderText = "args";
             this.tableLayoutPanel1.SetRowSpan(this.input_args, 2);
-            this.input_args.Size = new System.Drawing.Size(430, 146);
+            this.input_args.Size = new System.Drawing.Size(650, 82);
             this.input_args.TabIndex = 2;
             // 
             // input_IP
@@ -88,7 +88,7 @@
             this.input_IP.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.input_IP.Name = "input_IP";
             this.input_IP.PlaceholderText = "IP";
-            this.input_IP.Size = new System.Drawing.Size(319, 50);
+            this.input_IP.Size = new System.Drawing.Size(484, 50);
             this.input_IP.TabIndex = 0;
             // 
             // input1
@@ -96,11 +96,11 @@
             this.input1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.input1.Location = new System.Drawing.Point(331, 5);
+            this.input1.Location = new System.Drawing.Point(496, 5);
             this.input1.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.input1.Name = "input1";
             this.input1.PlaceholderText = "Port";
-            this.input1.Size = new System.Drawing.Size(103, 50);
+            this.input1.Size = new System.Drawing.Size(158, 50);
             this.input1.TabIndex = 1;
             // 
             // button_start
@@ -109,10 +109,10 @@
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.button_start.BorderWidth = 1F;
-            this.button_start.Location = new System.Drawing.Point(222, 221);
+            this.button_start.Location = new System.Drawing.Point(332, 157);
             this.button_start.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.button_start.Name = "button_start";
-            this.button_start.Size = new System.Drawing.Size(101, 50);
+            this.button_start.Size = new System.Drawing.Size(156, 51);
             this.button_start.TabIndex = 3;
             this.button_start.Text = "启动";
             this.button_start.Type = AntdUI.TTypeMini.Primary;
@@ -125,10 +125,10 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.button_cancel.BorderWidth = 1F;
             this.button_cancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.button_cancel.Location = new System.Drawing.Point(331, 221);
+            this.button_cancel.Location = new System.Drawing.Point(496, 157);
             this.button_cancel.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.button_cancel.Name = "button_cancel";
-            this.button_cancel.Size = new System.Drawing.Size(103, 50);
+            this.button_cancel.Size = new System.Drawing.Size(158, 51);
             this.button_cancel.TabIndex = 6;
             this.button_cancel.Text = "退出";
             this.button_cancel.Type = AntdUI.TTypeMini.Error;
@@ -138,7 +138,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(11F, 24F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(438, 276);
+            this.ClientSize = new System.Drawing.Size(658, 213);
             this.Controls.Add(this.tableLayoutPanel1);
             this.Font = new System.Drawing.Font("Microsoft YaHei UI", 10.8F);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));

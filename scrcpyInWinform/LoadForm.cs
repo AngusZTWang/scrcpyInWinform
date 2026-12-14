@@ -19,8 +19,10 @@ namespace scrcpyInWinform
         {
             InitializeComponent();
 
-            // 定位 scrcpy.exe（跟之前 Program.cs 一样：bin/Debug 往上三级找）
-            _scrcpyExe = @"D:\APP\scrcpy-win64-v3.3.3\scrcpy.exe";
+            string localScrcpy = Path.Combine(_exeDir, "scrcpy-win64-v5.0.1", "scrcpy.exe");
+            _scrcpyExe = File.Exists(localScrcpy)
+                ? localScrcpy
+                : @"D:\APP\scrcpy-win64-v5.0.1\scrcpy.exe";
 
             // Load 时自动读 config.json 填到输入框
             LoadConfig();
@@ -101,7 +103,7 @@ namespace scrcpyInWinform
             // 构造命令行
             var sb = new StringBuilder();
             sb.Append("/c \"\"").Append(_scrcpyExe).Append("\"");
-            sb.Append($" --no-audio --stay-awake --turn-screen-off " +
+            sb.Append($" --no-audio --keep-active --turn-screen-off " +
                 $"--push-target=/sdcard/0_scrcpyTempPictures/{DateTime.Now:yyyyMMdd}/");
             if (tcpipTarget != null)
                 sb.Append(" --tcpip=").Append(tcpipTarget);

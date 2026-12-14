@@ -355,6 +355,7 @@ namespace scrcpyInWinform
         private void btn_mode_Click(object sender, EventArgs e)
         {
             menu3.Width = menu3.Width == 0 ? 60 : 0;
+            btn_mode.Toggle = menu3.Width == 0;
         }
     }
 
