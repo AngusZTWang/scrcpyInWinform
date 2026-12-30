@@ -19,6 +19,7 @@ namespace scrcpyInWinform
         private const int pad = 4;
         /// <summary>scrcpy.exe 所在目录（adb.exe 也在这）</summary>
         private readonly string _scrcpyDir;
+        private NotifyIcon _notifyIcon;
 
         public MainForm(IntPtr hScrcpy, Process cmd, int videoW, int videoH, string scrcpyDir)
         {
@@ -28,6 +29,43 @@ namespace scrcpyInWinform
             _videoH = videoH;
             _scrcpyDir = scrcpyDir;
             InitializeComponent();
+            InitTray();
+            switch_tray.Checked = true;
+        }
+
+        /// <summary>初始化托盘图标 + 右键菜单（还原/退出）</summary>
+        private void InitTray()
+        {
+            var menu = new ContextMenuStrip();
+            menu.Items.Add("还原", null, (s, e) => RestoreWindow());
+            menu.Items.Add(new ToolStripSeparator());
+            menu.Items.Add("退出", null, (s, e) => { switch_tray.Checked = false; Close(); });
+
+            _notifyIcon = new NotifyIcon
+            {
+                Text = "scrcpy",
+                Icon = this.Icon ?? SystemIcons.Application,
+                Visible = true,         // 默认隐藏，开关打开才显示
+                ContextMenuStrip = menu
+            };
+            // 左键单击还原；右键由 ContextMenuStrip 自动弹出
+            _notifyIcon.MouseClick += (s, e) =>
+            {
+                if (e.Button == MouseButtons.Left) RestoreWindow();
+            };
+            _notifyIcon.MouseDoubleClick += (s, e) => RestoreWindow();
+        }
+
+        private void RestoreWindow()
+        {
+            if (this.Visible)
+            {
+                this.Hide();
+                return;
+            }
+            this.Show();
+            this.WindowState = FormWindowState.Normal;
+            this.Activate();
         }
 
         private void menu3_SelectChanged(object sender, AntdUI.MenuSelectEventArgs e)
@@ -164,11 +202,26 @@ namespace scrcpyInWinform
 
         private void Form1_FormClosing(object sender, FormClosingEventArgs e)
         {
+            // 拦截：开关打开 + 用户主动点关闭 + 不是托盘菜单"退出" → 最小化到托盘而非退出
+            if (switch_tray.Checked && e.CloseReason == CloseReason.UserClosing)
+            {
+                e.Cancel = true;
+                this.Hide();
+                return;
+            }
+
             _watchDogStop = true;
             try { foreach (var p in Process.GetProcessesByName("scrcpy")) p.Kill(); } catch { }
             if (_cmd != null && !_cmd.HasExited)
             {
                 try { _cmd.Kill(); } catch { }
+            }
+            // 真实退出：隐藏并释放托盘图标
+            if (_notifyIcon != null)
+            {
+                _notifyIcon.Visible = false;
+                _notifyIcon.Dispose();
+                _notifyIcon = null;
             }
         }
         // ===== PostMessage 常量与 helper =====

@@ -173,8 +173,9 @@ namespace scrcpyInWinform
                     // 关掉 LoadForm，打开 MainForm
                     this.Hide();
                     var main = new MainForm(hwnd, cmd, videoW, videoH, Path.GetDirectoryName(_scrcpyExe));
-                    main.ShowDialog(this);
-                    this.Close();
+                    // 不能用 ShowDialog：模态窗体 Hide() 会直接结束 ShowDialog 返回，紧接着 LoadForm.Close() 就退出整个程序
+                    main.FormClosed += (s, args) => this.Close();
+                    main.Show();
                 }));
             });
             thread.IsBackground = true;
